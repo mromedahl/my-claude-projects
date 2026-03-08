@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bouncing Ball</title>
+  <style>
+    body { margin: 0; background: white; overflow: hidden; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ['red','blue','green','orange','purple','cyan','magenta','yellow','lime','pink',
+                     'teal','coral','gold','indigo','violet','tomato','navy','olive','maroon','aqua'];
+
+    const balls = Array.from({ length: 20 }, (_, i) => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 15 + Math.random() * 20,
+      vx: (Math.random() * 6 + 2) * (Math.random() < 0.5 ? 1 : -1),
+      vy: (Math.random() * 6 + 2) * (Math.random() < 0.5 ? 1 : -1),
+      color: colors[i]
+    }));
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const ball of balls) {
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        ctx.fillStyle = ball.color;
+        ctx.fill();
+        ctx.closePath();
+
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+
+        if (ball.x + ball.r >= canvas.width || ball.x - ball.r <= 0) ball.vx *= -1;
+        if (ball.y + ball.r >= canvas.height || ball.y - ball.r <= 0) ball.vy *= -1;
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    draw();
+  </script>
+</body>
+</html>
